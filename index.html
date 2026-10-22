@@ -390,66 +390,20 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
       <div class="hero-form-title">Get a Free Quote</div>
       <div class="hero-form-sub">Response within 2 hours · No obligation</div>
       <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">First Name</label>
-            <input type="text" name="first_name" id="field_first" class="form-input" placeholder="John" maxlength="60">
-            <span class="form-error-msg" id="err_first">Required</span>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Last Name</label>
-            <input type="text" name="last_name" id="field_last" class="form-input" placeholder="Smith" maxlength="60">
-            <span class="form-error-msg" id="err_last">Required</span>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Phone</label>
-            <input type="tel" name="phone" id="field_phone" class="form-input" placeholder="716-555-0000" maxlength="20">
-            <span class="form-error-msg" id="err_phone">Required</span>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email</label>
-            <input type="email" name="email" id="field_email" class="form-input" placeholder="you@email.com" maxlength="120">
-            <span class="form-error-msg" id="err_email">Valid email required</span>
-          </div>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" name="name" id="field_name" class="form-input" placeholder="John Smith" maxlength="120">
+          <span class="form-error-msg" id="err_name">Required</span>
         </div>
         <div class="form-group">
-          <label class="form-label">Service Needed</label>
-          <select id="serviceSelect" name="service" class="form-select">
-            <option value="" disabled selected>Select a service...</option>
-            <option>Drywall Repair</option>
-            <option>Pressure Washing</option>
-            <option>Interior Painting/Staining</option>
-            <option>Exterior Painting/Staining</option>
-            <option>Landscaping</option>
-            <option>Honey-Do List</option>
-            <option>Furniture Assembly</option>
-            <option>General Repairs</option>
-            <option>Multiple / Other</option>
-          </select>
-          <span class="form-error-msg" id="err_service">Please select a service</span>
+          <label class="form-label">Phone Number</label>
+          <input type="tel" name="phone" id="field_phone" class="form-input" placeholder="716-555-0000" maxlength="20">
+          <span class="form-error-msg" id="err_phone">Required</span>
         </div>
         <div class="form-group">
-          <label class="form-label">Project Details</label>
-          <textarea name="details" id="field_details" class="form-textarea" maxlength="2000" placeholder="Describe the job — size, location, timeline..."></textarea>
+          <label class="form-label">Job Description</label>
+          <textarea name="details" id="field_details" class="form-textarea" style="min-height:96px" maxlength="2000" placeholder="What needs to be done? Size, location, timeline..."></textarea>
           <span class="form-error-msg" id="err_details">Please describe your project</span>
-        </div>
-        <div class="form-group">
-          <label class="form-label">How Did You Hear About Us?</label>
-          <select id="field_source" name="source" class="form-select">
-            <option value="" disabled selected>Select one...</option>
-            <option>Google Search</option>
-            <option>Google Maps</option>
-            <option>Thumbtack</option>
-            <option>Facebook</option>
-            <option>Instagram</option>
-            <option>Nextdoor</option>
-            <option>Yard Sign / Door Hanger</option>
-            <option>Friend / Neighbor Referral</option>
-            <option>Repeat Customer</option>
-            <option>Other</option>
-          </select>
         </div>
         <input type="text" name="_gotcha" style="display:none!important" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="form-submit" id="submitBtn">Send Request →</button>
         <div class="form-success" id="formSuccess">✓ &nbsp;Request received — Stas will be in touch within 2 hours.</div>
@@ -783,20 +737,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
     </div>
     <div class="mob-body">
       <form id="mobForm" onsubmit="handleMobSubmit(event)" novalidate>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">First Name</label><input type="text" id="m_first" name="first_name" class="form-input" maxlength="60" placeholder="John"><span class="form-error-msg" id="m_err_first">Required</span></div>
-          <div class="form-group"><label class="form-label">Last Name</label><input type="text" id="m_last" name="last_name" class="form-input" maxlength="60" placeholder="Smith"><span class="form-error-msg" id="m_err_last">Required</span></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Phone</label><input type="tel" id="m_phone" name="phone" class="form-input" maxlength="20" placeholder="716-555-0000"><span class="form-error-msg" id="m_err_phone">Required</span></div>
-          <div class="form-group"><label class="form-label">Email</label><input type="email" id="m_email" name="email" class="form-input" maxlength="120" placeholder="you@email.com"><span class="form-error-msg" id="m_err_email">Valid email required</span></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Service Needed</label>
-          <select id="m_service" name="service" class="form-select"><option value="" disabled selected>Select a service...</option><option>Drywall Repair</option><option>Pressure Washing</option><option>Interior Painting/Staining</option><option>Exterior Painting/Staining</option><option>Landscaping</option><option>Honey-Do List</option><option>Furniture Assembly</option><option>General Repairs</option><option>Multiple / Other</option></select>
-          <span class="form-error-msg" id="m_err_service">Please select a service</span>
-        </div>
-        <div class="form-group"><label class="form-label">Project Details</label><textarea id="m_details" name="details" class="form-textarea" maxlength="2000" placeholder="Describe the job — size, location, timeline..."></textarea><span class="form-error-msg" id="m_err_details">Please describe your project</span></div>
+        <div class="form-group"><label class="form-label">Your Name</label><input type="text" id="m_name" name="name" class="form-input" maxlength="120" placeholder="John Smith"><span class="form-error-msg" id="m_err_name">Required</span></div>
+        <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="m_phone" name="phone" class="form-input" maxlength="20" placeholder="716-555-0000"><span class="form-error-msg" id="m_err_phone">Required</span></div>
+        <div class="form-group"><label class="form-label">Job Description</label><textarea id="m_details" name="details" class="form-textarea" maxlength="2000" placeholder="What needs to be done?"></textarea><span class="form-error-msg" id="m_err_details">Please describe your project</span></div>
         <input type="text" name="_gotcha" style="display:none!important" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="form-submit" id="m_submitBtn">Send Request →</button>
         <div class="form-success" id="m_formSuccess">✓ &nbsp;Request received — Stas will be in touch within 2 hours.</div>
         <p class="form-note">Or call/text: <a href="tel:7169307767">716-930-7767</a> · Mon–Sat 7am–7pm</p>
@@ -857,8 +800,7 @@ document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
 function validateField(fieldId,errId,checkFn){const field=document.getElementById(fieldId);const err=document.getElementById(errId);const ok=checkFn(field.value.trim());field.classList.toggle('error',!ok);err.classList.toggle('show',!ok);return ok}
 function clearError(fieldId,errId){document.getElementById(fieldId).classList.remove('error');document.getElementById(errId).classList.remove('show')}
-['field_first','field_last','field_phone','field_email','field_details'].forEach(id=>{const errId=id.replace('field_','err_');document.getElementById(id).addEventListener('input',()=>clearError(id,errId))});
-document.getElementById('serviceSelect').addEventListener('change',()=>clearError('serviceSelect','err_service'));
+['field_name','field_phone','field_details'].forEach(id=>{const errId=id.replace('field_','err_');document.getElementById(id).addEventListener('input',()=>clearError(id,errId))});
 function fmtPhone(v){const d=v.replace(/\D/g,'').slice(0,10);if(d.length<=3)return d;if(d.length<=6)return d.slice(0,3)+'-'+d.slice(3);return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6)}
 ['field_phone','m_phone'].forEach(function(id){const el=document.getElementById(id);if(!el)return;el.addEventListener('input',function(){const cur=this.selectionStart,old=this.value;this.value=fmtPhone(old);const diff=this.value.length-old.length;this.setSelectionRange(cur+diff,cur+diff)})});
 
@@ -868,16 +810,17 @@ if(window.innerWidth<768&&!sessionStorage.getItem('zolotoPopup')){setTimeout(()=
 
 function mValidate(id,errId,fn){const f=document.getElementById(id),e=document.getElementById(errId),ok=fn(f.value.trim());f.classList.toggle('error',!ok);e.classList.toggle('show',!ok);return ok}
 function mClear(id,errId){document.getElementById(id).classList.remove('error');document.getElementById(errId).classList.remove('show')}
-['m_first','m_last','m_phone','m_email','m_details'].forEach(id=>{const e='m_err_'+id.slice(2);document.getElementById(id).addEventListener('input',()=>mClear(id,e))});
-document.getElementById('m_service').addEventListener('change',()=>mClear('m_service','m_err_service'));
+['m_name','m_phone','m_details'].forEach(id=>{const e='m_err_'+id.slice(2);document.getElementById(id).addEventListener('input',()=>mClear(id,e))});
 async function handleMobSubmit(e){
   e.preventDefault();
-  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const ok=[mValidate('m_first','m_err_first',v=>v.length>0),mValidate('m_last','m_err_last',v=>v.length>0),mValidate('m_phone','m_err_phone',v=>v.length>6),mValidate('m_email','m_err_email',v=>emailRe.test(v)),mValidate('m_service','m_err_service',v=>v.length>0),mValidate('m_details','m_err_details',v=>v.length>0)].every(Boolean);
+  const ok=[mValidate('m_name','m_err_name',v=>v.length>0),mValidate('m_phone','m_err_phone',v=>v.length>6),mValidate('m_details','m_err_details',v=>v.length>0)].every(Boolean);
   if(!ok)return;
   const btn=document.getElementById('m_submitBtn');btn.disabled=true;btn.textContent='Sending...';
-  fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:document.getElementById('m_first').value.trim(),lastName:document.getElementById('m_last').value.trim(),phone:document.getElementById('m_phone').value.trim(),email:document.getElementById('m_email').value.trim(),service:document.getElementById('m_service').value,details:document.getElementById('m_details').value.trim(),source:''})}).catch(()=>{});
-  try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote Request (Mobile Popup) — Zoloto Handyman Service',from_name:document.getElementById('m_first').value.trim()+' '+document.getElementById('m_last').value.trim(),email:document.getElementById('m_email').value.trim(),phone:document.getElementById('m_phone').value.trim(),service:document.getElementById('m_service').value,message:document.getElementById('m_details').value.trim()})});
+  const name=document.getElementById('m_name').value.trim();
+  const phone=document.getElementById('m_phone').value.trim();
+  const details=document.getElementById('m_details').value.trim();
+  fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,details})}).catch(()=>{});
+  try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote Request (Mobile) — Zoloto Handyman Service',from_name:name,phone,message:details})});
   const data=await res.json();
   if(data.success){btn.textContent='✓ Sent!';document.getElementById('m_formSuccess').style.display='block';document.getElementById('mobForm').reset();sessionStorage.setItem('zolotoPopup','1');setTimeout(()=>closeMobPopup(),2800)}else{throw new Error}}
   catch{btn.disabled=false;btn.textContent='Send Request →';alert('Something went wrong. Please call 716-930-7767')}
@@ -885,22 +828,20 @@ async function handleMobSubmit(e){
 
 async function handleSubmit(e){
   e.preventDefault();
-  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const ok=[
-    validateField('field_first','err_first',v=>v.length>0),
-    validateField('field_last','err_last',v=>v.length>0),
+    validateField('field_name','err_name',v=>v.length>0),
     validateField('field_phone','err_phone',v=>v.length>6),
-    validateField('field_email','err_email',v=>emailRe.test(v)),
-    validateField('serviceSelect','err_service',v=>v.length>0),
     validateField('field_details','err_details',v=>v.length>0),
   ].every(Boolean);
-  if(!ok){const firstErr=document.querySelector('.form-input.error,.form-select.error,.form-textarea.error');if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!ok){const firstErr=document.querySelector('.form-input.error,.form-textarea.error');if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});return}
   const btn=document.getElementById('submitBtn');
   btn.disabled=true;btn.textContent='Sending...';
   try{
-    const sourceEl=document.getElementById('field_source');
-    fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:document.getElementById('field_first').value.trim(),lastName:document.getElementById('field_last').value.trim(),phone:document.getElementById('field_phone').value.trim(),email:document.getElementById('field_email').value.trim(),service:document.getElementById('serviceSelect').value,details:document.getElementById('field_details').value.trim(),source:sourceEl?sourceEl.value:''})}).catch(()=>{});
-    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote Request — Zoloto Handyman Service',from_name:document.getElementById('field_first').value.trim()+' '+document.getElementById('field_last').value.trim(),email:document.getElementById('field_email').value.trim(),phone:document.getElementById('field_phone').value.trim(),service:document.getElementById('serviceSelect').value,message:document.getElementById('field_details').value.trim(),source:sourceEl?sourceEl.value:''})});
+    const name=document.getElementById('field_name').value.trim();
+    const phone=document.getElementById('field_phone').value.trim();
+    const details=document.getElementById('field_details').value.trim();
+    fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,details})}).catch(()=>{});
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote Request — Zoloto Handyman Service',from_name:name,phone,message:details})});
     const data=await res.json();
     if(data.success){btn.textContent='✓ Sent!';document.getElementById('formSuccess').style.display='block';e.target.reset()}else{throw new Error('Failed')}
   }catch{btn.disabled=false;btn.textContent='Send Request →';alert('Something went wrong. Please call us at 716-930-7767 or email zolotohomeservices@gmail.com')}
