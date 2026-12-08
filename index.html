@@ -787,14 +787,48 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
       <button class="mob-head-close" onclick="closeMobPopup()" aria-label="Close">✕</button>
     </div>
     <div class="mob-body">
-      <form id="mobForm" onsubmit="handleMobSubmit(event)" novalidate>
-        <div class="form-group"><label class="form-label">Your Name</label><input type="text" id="m_name" name="name" class="form-input" maxlength="120" placeholder="John Smith"><span class="form-error-msg" id="m_err_name">Required</span></div>
-        <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="m_phone" name="phone" class="form-input" maxlength="20" placeholder="716-555-0000"><span class="form-error-msg" id="m_err_phone">Required</span></div>
-        <div class="form-group"><label class="form-label">Job Description</label><textarea id="m_details" name="details" class="form-textarea" maxlength="2000" placeholder="What needs to be done?"></textarea><span class="form-error-msg" id="m_err_details">Please describe your project</span></div>
-        <input type="text" name="_gotcha" style="display:none!important" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="form-submit" id="m_submitBtn">Send Request →</button>
-        <div class="form-success" id="m_formSuccess">✓ &nbsp;Request received — Stas will be in touch within 2 hours.</div>
-        <p class="form-note">Or call/text: <a href="tel:7169307767">716-930-7767</a> · Mon–Sat 7am–7pm</p>
-      </form>
+      <!-- Mobile quiz progress -->
+      <div class="quiz-header">
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="mQuizFill" style="width:33%"></div></div>
+        <div class="quiz-step-row">
+          <span class="quiz-step-label" id="mQuizLabel">Step 1 of 3</span>
+          <button class="quiz-back-btn" id="mQuizBack" style="visibility:hidden" type="button">← Back</button>
+        </div>
+      </div>
+      <!-- Step 1: Service -->
+      <div class="quiz-step active" id="mqStep1">
+        <div class="quiz-q">What do you need help with?</div>
+        <div class="quiz-cards" id="mqCards1">
+          <button class="quiz-card" data-val="Painting" type="button"><i class="fas fa-paint-roller quiz-card-icon"></i><span class="quiz-card-label">Painting</span></button>
+          <button class="quiz-card" data-val="Drywall Repair" type="button"><i class="fas fa-hammer quiz-card-icon"></i><span class="quiz-card-label">Drywall</span></button>
+          <button class="quiz-card" data-val="Pressure Washing" type="button"><i class="fas fa-droplet quiz-card-icon"></i><span class="quiz-card-label">Pressure Wash</span></button>
+          <button class="quiz-card" data-val="Landscaping" type="button"><i class="fas fa-leaf quiz-card-icon"></i><span class="quiz-card-label">Landscaping</span></button>
+          <button class="quiz-card" data-val="Assembly or Repairs" type="button"><i class="fas fa-wrench quiz-card-icon"></i><span class="quiz-card-label">Assembly / Repairs</span></button>
+          <button class="quiz-card" data-val="Multiple or Other" type="button"><i class="fas fa-clipboard-list quiz-card-icon"></i><span class="quiz-card-label">Multiple / Other</span></button>
+        </div>
+      </div>
+      <!-- Step 2: Timeline -->
+      <div class="quiz-step" id="mqStep2">
+        <div class="quiz-q">When do you need it done?</div>
+        <div class="quiz-cards" id="mqCards2">
+          <button class="quiz-card" data-val="ASAP" type="button"><i class="fas fa-bolt quiz-card-icon"></i><span class="quiz-card-label">ASAP</span></button>
+          <button class="quiz-card" data-val="This Week" type="button"><i class="fas fa-calendar-check quiz-card-icon"></i><span class="quiz-card-label">This Week</span></button>
+          <button class="quiz-card" data-val="This Month" type="button"><i class="fas fa-calendar quiz-card-icon"></i><span class="quiz-card-label">This Month</span></button>
+          <button class="quiz-card" data-val="Just Getting a Quote" type="button"><i class="fas fa-comment-dots quiz-card-icon"></i><span class="quiz-card-label">Just Exploring</span></button>
+        </div>
+      </div>
+      <!-- Step 3: Contact -->
+      <div class="quiz-step" id="mqStep3">
+        <div class="quiz-contact-head">Last step — how do we reach you?</div>
+        <form id="mobForm" onsubmit="handleMobSubmit(event)" novalidate>
+          <div class="form-group"><label class="form-label">Your Name</label><input type="text" id="m_name" name="name" class="form-input" maxlength="120" placeholder="John Smith"><span class="form-error-msg" id="m_err_name">Required</span></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="m_phone" name="phone" class="form-input" maxlength="20" placeholder="716-555-0000"><span class="form-error-msg" id="m_err_phone">Required</span></div>
+          <div class="form-group"><label class="form-label">Job Description</label><textarea id="m_details" name="details" class="form-textarea" maxlength="2000" placeholder="Any extra details about the project..."></textarea><span class="form-error-msg" id="m_err_details">Please describe your project</span></div>
+          <input type="text" name="_gotcha" style="display:none!important" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="form-submit" id="m_submitBtn">Send Request →</button>
+          <div class="form-success" id="m_formSuccess">✓ &nbsp;Request received — Stas will be in touch within 2 hours.</div>
+          <p class="form-note">Or call/text: <a href="tel:7169307767">716-930-7767</a> · Mon–Sat 7am–7pm</p>
+        </form>
+      </div>
       <button class="mob-skip" onclick="closeMobPopup()">Skip for now</button>
     </div>
   </div>
@@ -855,7 +889,19 @@ function clearError(fieldId,errId){document.getElementById(fieldId).classList.re
 function fmtPhone(v){const d=v.replace(/\D/g,'').slice(0,10);if(d.length<=3)return d;if(d.length<=6)return d.slice(0,3)+'-'+d.slice(3);return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6)}
 ['field_phone','m_phone'].forEach(function(id){const el=document.getElementById(id);if(!el)return;el.addEventListener('input',function(){const cur=this.selectionStart,old=this.value;this.value=fmtPhone(old);const diff=this.value.length-old.length;this.setSelectionRange(cur+diff,cur+diff)})});
 
-function closeMobPopup(){document.getElementById('mobOverlay').classList.remove('open');sessionStorage.setItem('zolotoPopup','1')}
+function closeMobPopup(){
+  document.getElementById('mobOverlay').classList.remove('open');
+  sessionStorage.setItem('zolotoPopup','1');
+  if(window._mobQuizData&&window._mobQuizData.step!==1){
+    document.getElementById('mqStep'+window._mobQuizData.step).classList.remove('active');
+    window._mobQuizData.step=1;window._mobQuizData.svc='';window._mobQuizData.when='';
+    document.getElementById('mqStep1').classList.add('active');
+    document.getElementById('mQuizFill').style.width='33%';
+    document.getElementById('mQuizLabel').textContent='Step 1 of 3';
+    document.getElementById('mQuizBack').style.visibility='hidden';
+    document.querySelectorAll('#mqCards1 .quiz-card,#mqCards2 .quiz-card').forEach(function(b){b.classList.remove('selected')});
+  }
+}
 document.getElementById('mobOverlay').addEventListener('click',function(e){if(e.target===this)closeMobPopup()});
 if(window.innerWidth<768&&!sessionStorage.getItem('zolotoPopup')){setTimeout(()=>document.getElementById('mobOverlay').classList.add('open'),900)}
 
@@ -870,8 +916,11 @@ async function handleMobSubmit(e){
   const name=document.getElementById('m_name').value.trim();
   const phone=document.getElementById('m_phone').value.trim();
   const details=document.getElementById('m_details').value.trim();
-  fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,details})}).catch(()=>{});
-  try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote Request (Mobile) — Zoloto Handyman Service',from_name:name,phone,message:details})});
+  const mSvc=(window._mobQuizData&&window._mobQuizData.svc)||'';
+  const mWhen=(window._mobQuizData&&window._mobQuizData.when)||'';
+  fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,details,service:mSvc,timeline:mWhen})}).catch(()=>{});
+  const mMsgBody=(mSvc?'Service: '+mSvc+'\nTimeline: '+mWhen+'\n\n':'')+details;
+  try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote (Mobile)'+(mSvc?' — '+mSvc:'')+' — Zoloto Handyman Service',from_name:name,phone,message:mMsgBody})});
   const data=await res.json();
   if(data.success){btn.textContent='✓ Sent!';document.getElementById('m_formSuccess').style.display='block';document.getElementById('mobForm').reset();sessionStorage.setItem('zolotoPopup','1');setTimeout(()=>closeMobPopup(),2800)}else{throw new Error}}
   catch{btn.disabled=false;btn.textContent='Send Request →';alert('Something went wrong. Please call 716-930-7767')}
@@ -929,6 +978,35 @@ async function handleSubmit(e){
     b.addEventListener('click',function(){
       document.querySelectorAll('#qCards2 .quiz-card').forEach(function(x){x.classList.remove('selected')});
       b.classList.add('selected');_q.when=b.dataset.val;
+      setTimeout(function(){goTo(3)},300);
+    });
+  });
+})();
+/* ── MOBILE QUIZ ──────────────────────────────────────── */
+(function(){
+  var _mq={svc:'',when:'',step:1};
+  window._mobQuizData=_mq;
+  function goTo(n){
+    document.getElementById('mqStep'+_mq.step).classList.remove('active');
+    _mq.step=n;
+    document.getElementById('mqStep'+n).classList.add('active');
+    document.getElementById('mQuizFill').style.width=(n===1?'33%':n===2?'66%':'100%');
+    document.getElementById('mQuizLabel').textContent='Step '+n+' of 3';
+    document.getElementById('mQuizBack').style.visibility=n>1?'visible':'hidden';
+    if(n===3){var d=document.getElementById('m_details');if(d&&_mq.svc)d.placeholder='Tell us more about your '+_mq.svc.toLowerCase()+' project...';}
+  }
+  document.getElementById('mQuizBack').addEventListener('click',function(){if(_mq.step>1)goTo(_mq.step-1);});
+  document.querySelectorAll('#mqCards1 .quiz-card').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#mqCards1 .quiz-card').forEach(function(x){x.classList.remove('selected')});
+      b.classList.add('selected');_mq.svc=b.dataset.val;
+      setTimeout(function(){goTo(2)},300);
+    });
+  });
+  document.querySelectorAll('#mqCards2 .quiz-card').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#mqCards2 .quiz-card').forEach(function(x){x.classList.remove('selected')});
+      b.classList.add('selected');_mq.when=b.dataset.val;
       setTimeout(function(){goTo(3)},300);
     });
   });
