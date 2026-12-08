@@ -31,7 +31,7 @@
   --black:#0D0D0D;--dark:#161410;--dark2:#1E1B14;
   --wood-base:#C4A96E;--warm-white:#F5F3EC;--warm-gray:#CEC5A8;
   --muted:#9A9280;--deep-muted:#706860;--border:#2A2520;
-  --grain-opacity:.03; /* set to 0 to disable texture */
+  --grain-opacity:0;
 }
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
@@ -117,7 +117,7 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .form-note a:hover{color:var(--gold)}
 
 /* SECTION BASE */
-.section{padding:96px 40px}
+.section{padding:72px 40px}
 .section-inner{max-width:1200px;margin:0 auto}
 .section-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:inline-flex;align-items:center;gap:14px}
 .section-eyebrow::before,.section-eyebrow::after{content:'';width:28px;height:1px;flex-shrink:0;opacity:.55}
@@ -164,21 +164,18 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .about-stat-label{font-size:10px;letter-spacing:2px;color:var(--warm-gray);text-transform:uppercase;margin-top:8px}
 
 /* GALLERY */
-.gallery{background:var(--black)}
-.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;transition:opacity .38s}
-.gallery-item{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--dark2)}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.22,1,.36,1),filter .4s;filter:brightness(.78) saturate(.88);pointer-events:none}
-.gallery-item:hover img{transform:scale(1.07);filter:brightness(.98) saturate(1.05)}
-.gallery-item-overlay{position:absolute;inset:0;background:rgba(13,13,13,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
-.gallery-item:hover .gallery-item-overlay{background:rgba(13,13,13,.25)}
+.gallery{background:var(--black);overflow:hidden}
+.carousel-outer{overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);cursor:pointer}
+.carousel-track{display:flex;gap:10px;width:max-content;animation:carouselScroll 42s linear infinite;will-change:transform}
+.carousel-track:hover{animation-play-state:paused}
+@keyframes carouselScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.carousel-item{flex-shrink:0;height:280px;overflow:hidden;position:relative;background:var(--dark2)}
+.carousel-item img{height:100%;width:auto;display:block;object-fit:cover;pointer-events:none;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.carousel-item:hover img{transform:scale(1.05)}
+.carousel-item-overlay{position:absolute;inset:0;background:rgba(13,13,13,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
+.carousel-item:hover .carousel-item-overlay{background:rgba(13,13,13,.3)}
 .carousel-zoom{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,168,76,.55);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:17px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
-.gallery-item:hover .carousel-zoom{opacity:1;transform:scale(1)}
-.gallery-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px;padding:0 40px}
-.gallery-prev,.gallery-next{background:none;border:1px solid var(--border);color:var(--deep-muted);width:38px;height:38px;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;transition:color .18s,border-color .18s;line-height:1;padding-bottom:1px}
-.gallery-prev:hover,.gallery-next:hover{color:var(--gold);border-color:rgba(201,168,76,.4)}
-.gallery-dots{display:flex;gap:7px;align-items:center}
-.gallery-dot{width:5px;height:5px;border-radius:50%;background:var(--border);cursor:pointer;border:none;padding:0;transition:background .2s,transform .2s}
-.gallery-dot.active{background:var(--gold);transform:scale(1.4)}
+.carousel-item:hover .carousel-zoom{opacity:1;transform:scale(1)}
 
 /* LIGHTBOX */
 .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.93);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -536,11 +533,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
     <h2 class="section-title">Recent Projects</h2>
     <p class="section-desc">Real jobs, real results — a look at the craftsmanship we bring to every home.</p>
   </div>
-  <div class="gallery-grid" id="galleryGrid"></div>
-  <div class="gallery-controls">
-    <button class="gallery-prev" type="button" id="galleryPrev">&#8249;</button>
-    <div class="gallery-dots" id="galleryDots"></div>
-    <button class="gallery-next" type="button" id="galleryNext">&#8250;</button>
+  <div class="carousel-outer">
+    <div class="carousel-track" id="carouselTrack"></div>
   </div>
   <div style="text-align:center;margin-top:40px;padding:0 40px;">
     <a href="https://www.instagram.com/zolotohandyman/" target="_blank" rel="noopener" class="btn-secondary reveal"><i class="fab fa-instagram" style="font-size:14px;"></i>&nbsp; Follow on Instagram →</a>
@@ -849,47 +843,18 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
 const galleryImages=[
   'attachments/before-after-bathroom.jpg','attachments/before-after-stairs.jpg',
   'attachments/before-after-room.jpg','attachments/before-after-roof.jpg',
-  'attachments/IMG_1717.jpeg','attachments/IMG_1756.jpeg','attachments/IMG_1758.jpeg',
-  'attachments/IMG_1759.jpeg','attachments/IMG_1760.jpeg','attachments/IMG_1761.jpeg',
-  'attachments/IMG_1766.jpeg','attachments/IMG_1786.jpeg','attachments/IMG_1788.jpeg',
-  'attachments/IMG_1790.jpeg','attachments/IMG_1798.jpeg',
-  'attachments/C1C1CC70-12C7-41F9-AFEA-019CDC77E5ED.png'
+  'attachments/IMG_1717.jpeg','attachments/IMG_1758.jpeg',
+  'attachments/IMG_1766.jpeg','attachments/IMG_1798.jpeg'
 ];
-function makeGalleryItem(src,i){
+function makeCarouselItem(src,i){
   const item=document.createElement('div');
-  item.className='gallery-item';
-  item.innerHTML=`<img src="${src}" alt="Zoloto handyman work photo ${i+1}" loading="lazy"><div class="gallery-item-overlay"><div class="carousel-zoom">+</div></div>`;
-  item.addEventListener('click',()=>openLightbox(i));
+  item.className='carousel-item';
+  item.innerHTML=`<img src="${src}" alt="Zoloto handyman work photo ${i+1}" loading="lazy"><div class="carousel-item-overlay"><div class="carousel-zoom">+</div></div>`;
+  item.addEventListener('click',()=>openLightbox(i%galleryImages.length));
   return item;
 }
-const _gPer=4;
-const _gTotal=Math.ceil(galleryImages.length/_gPer);
-let _gPage=0,_gTimer=null;
-const _gGrid=document.getElementById('galleryGrid');
-const _gDots=document.getElementById('galleryDots');
-for(let i=0;i<_gTotal;i++){
-  const d=document.createElement('button');
-  d.className='gallery-dot'+(i===0?' active':'');
-  d.type='button';
-  (function(idx){d.addEventListener('click',function(){_gShow(idx,true);_gResetTimer()})})(i);
-  _gDots.appendChild(d);
-}
-function _gRender(page){
-  _gPage=page;_gGrid.innerHTML='';
-  const start=page*_gPer;
-  galleryImages.slice(start,start+_gPer).forEach((src,i)=>_gGrid.appendChild(makeGalleryItem(src,start+i)));
-  _gGrid.style.opacity='1';
-  _gDots.querySelectorAll('.gallery-dot').forEach((d,i)=>d.classList.toggle('active',i===page));
-}
-function _gShow(page,animate){
-  if(animate){_gGrid.style.opacity='0';setTimeout(()=>_gRender(page),350)}else{_gRender(page)}
-}
-function _gResetTimer(){clearInterval(_gTimer);_gTimer=setInterval(()=>_gShow((_gPage+1)%_gTotal,true),5000)}
-document.getElementById('galleryPrev').addEventListener('click',()=>{_gShow((_gPage-1+_gTotal)%_gTotal,true);_gResetTimer()});
-document.getElementById('galleryNext').addEventListener('click',()=>{_gShow((_gPage+1)%_gTotal,true);_gResetTimer()});
-_gGrid.addEventListener('mouseenter',()=>clearInterval(_gTimer));
-_gGrid.addEventListener('mouseleave',_gResetTimer);
-_gShow(0,false);_gResetTimer();
+const track=document.getElementById('carouselTrack');
+[...galleryImages,...galleryImages].forEach((src,i)=>track.appendChild(makeCarouselItem(src,i)));
 
 let lbIndex=0;
 function openLightbox(i){lbIndex=i;const img=document.getElementById('lbImg');img.src=galleryImages[i];document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';updateLbCounter()}
