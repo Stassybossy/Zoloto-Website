@@ -14,3 +14,7 @@ ss_helper_*.html
 
 # Temp screenshot folder
 temporary screenshots/
+
+# Secrets and dependencies
+.env*
+node_modules/
