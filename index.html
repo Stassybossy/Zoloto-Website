@@ -167,7 +167,6 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .gallery{background:var(--black);overflow:hidden}
 .carousel-outer{overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);cursor:pointer}
 .carousel-track{display:flex;gap:10px;width:max-content;animation:carouselScroll 42s linear infinite;will-change:transform}
-.carousel-track:hover{animation-play-state:paused}
 @keyframes carouselScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .carousel-item{flex-shrink:0;height:280px;overflow:hidden;position:relative;background:var(--dark2)}
 .carousel-item img{height:100%;width:auto;display:block;object-fit:cover;pointer-events:none;transition:transform .6s cubic-bezier(.22,1,.36,1)}
