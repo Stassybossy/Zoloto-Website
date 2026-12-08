@@ -326,6 +326,25 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
   .social-section-inner{flex-direction:column;gap:20px}
   .area-list{grid-template-columns:1fr}
 }
+/* MULTI-STEP QUIZ */
+.quiz-header{margin-bottom:16px}
+.quiz-progress-track{height:3px;background:rgba(201,168,76,.18);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.quiz-progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.quiz-step-row{display:flex;align-items:center;justify-content:space-between}
+.quiz-step-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.quiz-back-btn{background:none;border:none;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;padding:0;line-height:1;transition:color .18s;font-family:inherit}
+.quiz-back-btn:hover{color:var(--gold)}
+.quiz-step{display:none}
+.quiz-step.active{display:block;animation:qFade .3s cubic-bezier(.22,1,.36,1)}
+@keyframes qFade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.quiz-q{font-family:Georgia,serif;font-size:16px;color:var(--warm-white);letter-spacing:.4px;margin-bottom:14px;line-height:1.35}
+.quiz-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quiz-card{background:var(--dark);border:1.5px solid var(--border);border-radius:9px;padding:14px 8px 12px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;transition:border-color .18s,background .18s,transform .15s,box-shadow .18s;color:var(--warm-gray);font-family:inherit;width:100%}
+.quiz-card:hover{border-color:rgba(201,168,76,.4);background:var(--dark2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.quiz-card.selected{border-color:var(--gold);background:rgba(201,168,76,.09);color:var(--gold)}
+.quiz-card-icon{font-size:18px;line-height:1;color:inherit}
+.quiz-card-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;line-height:1.3;color:inherit}
+.quiz-contact-head{font-family:Georgia,serif;font-size:14px;color:var(--warm-gray);letter-spacing:.3px;margin-bottom:14px;line-height:1.3}
 /* grain texture */
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:var(--grain-opacity);background-image:url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdnJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44JyBudW1PY3RhdmVzPSc0JyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScyMDAnIGhlaWdodD0nMjAwJyBmaWx0ZXI9J3VybCgjZyknLz48L3N2Zz4=");background-size:200px 200px}
 </style>
@@ -387,28 +406,60 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
       <a href="tel:7169307767" class="hero-phone-link">or call 716-930-7767</a>
     </div>
     <div class="hero-form-card">
-      <div class="hero-form-title">Get a Free Quote</div>
-      <div class="hero-form-sub">Response within 2 hours · No obligation</div>
-      <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
-        <div class="form-group">
-          <label class="form-label">Your Name</label>
-          <input type="text" name="name" id="field_name" class="form-input" placeholder="John Smith" maxlength="120">
-          <span class="form-error-msg" id="err_name">Required</span>
+      <!-- Progress header -->
+      <div class="quiz-header">
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizFill" style="width:33%"></div></div>
+        <div class="quiz-step-row">
+          <span class="quiz-step-label" id="quizLabel">Step 1 of 3</span>
+          <button class="quiz-back-btn" id="quizBack" style="visibility:hidden" type="button">← Back</button>
         </div>
-        <div class="form-group">
-          <label class="form-label">Phone Number</label>
-          <input type="tel" name="phone" id="field_phone" class="form-input" placeholder="716-555-0000" maxlength="20">
-          <span class="form-error-msg" id="err_phone">Required</span>
+      </div>
+      <!-- Step 1: What service -->
+      <div class="quiz-step active" id="qStep1">
+        <div class="quiz-q">What do you need help with?</div>
+        <div class="quiz-cards" id="qCards1">
+          <button class="quiz-card" data-val="Painting" type="button"><i class="fas fa-paint-roller quiz-card-icon"></i><span class="quiz-card-label">Painting</span></button>
+          <button class="quiz-card" data-val="Drywall Repair" type="button"><i class="fas fa-hammer quiz-card-icon"></i><span class="quiz-card-label">Drywall</span></button>
+          <button class="quiz-card" data-val="Pressure Washing" type="button"><i class="fas fa-droplet quiz-card-icon"></i><span class="quiz-card-label">Pressure Wash</span></button>
+          <button class="quiz-card" data-val="Landscaping" type="button"><i class="fas fa-leaf quiz-card-icon"></i><span class="quiz-card-label">Landscaping</span></button>
+          <button class="quiz-card" data-val="Assembly or Repairs" type="button"><i class="fas fa-wrench quiz-card-icon"></i><span class="quiz-card-label">Assembly / Repairs</span></button>
+          <button class="quiz-card" data-val="Multiple or Other" type="button"><i class="fas fa-clipboard-list quiz-card-icon"></i><span class="quiz-card-label">Multiple / Other</span></button>
         </div>
-        <div class="form-group">
-          <label class="form-label">Job Description</label>
-          <textarea name="details" id="field_details" class="form-textarea" style="min-height:96px" maxlength="2000" placeholder="What needs to be done? Size, location, timeline..."></textarea>
-          <span class="form-error-msg" id="err_details">Please describe your project</span>
+      </div>
+      <!-- Step 2: When -->
+      <div class="quiz-step" id="qStep2">
+        <div class="quiz-q">When do you need it done?</div>
+        <div class="quiz-cards" id="qCards2">
+          <button class="quiz-card" data-val="ASAP" type="button"><i class="fas fa-bolt quiz-card-icon"></i><span class="quiz-card-label">ASAP</span></button>
+          <button class="quiz-card" data-val="This Week" type="button"><i class="fas fa-calendar-check quiz-card-icon"></i><span class="quiz-card-label">This Week</span></button>
+          <button class="quiz-card" data-val="This Month" type="button"><i class="fas fa-calendar quiz-card-icon"></i><span class="quiz-card-label">This Month</span></button>
+          <button class="quiz-card" data-val="Just Getting a Quote" type="button"><i class="fas fa-comment-dots quiz-card-icon"></i><span class="quiz-card-label">Just Exploring</span></button>
         </div>
-        <input type="text" name="_gotcha" style="display:none!important" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="form-submit" id="submitBtn">Send Request →</button>
-        <div class="form-success" id="formSuccess">✓ &nbsp;Request received — Stas will be in touch within 2 hours.</div>
-        <p class="form-note">Or call/text: <a href="tel:7169307767">716-930-7767</a> · Mon–Sat 7am–7pm</p>
-      </form>
+      </div>
+      <!-- Step 3: Contact -->
+      <div class="quiz-step" id="qStep3">
+        <div class="quiz-contact-head">Last step — how do we reach you?</div>
+        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" name="name" id="field_name" class="form-input" placeholder="John Smith" maxlength="120">
+            <span class="form-error-msg" id="err_name">Required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" id="field_phone" class="form-input" placeholder="716-555-0000" maxlength="20">
+            <span class="form-error-msg" id="err_phone">Required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Job Description</label>
+            <textarea name="details" id="field_details" class="form-textarea" style="min-height:76px" maxlength="2000" placeholder="Any extra details about the project..."></textarea>
+            <span class="form-error-msg" id="err_details">Please describe your project</span>
+          </div>
+          <input type="text" name="_gotcha" style="display:none!important" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="form-submit" id="submitBtn">Send Request →</button>
+          <div class="form-success" id="formSuccess">✓ &nbsp;Request received — Stas will be in touch within 2 hours.</div>
+          <p class="form-note">Or call/text: <a href="tel:7169307767">716-930-7767</a> · Mon–Sat 7am–7pm</p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -840,13 +891,48 @@ async function handleSubmit(e){
     const name=document.getElementById('field_name').value.trim();
     const phone=document.getElementById('field_phone').value.trim();
     const details=document.getElementById('field_details').value.trim();
-    fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,details})}).catch(()=>{});
-    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote Request — Zoloto Handyman Service',from_name:name,phone,message:details})});
+    const qSvc=(window._quizData&&window._quizData.svc)||'';
+    const qWhen=(window._quizData&&window._quizData.when)||'';
+    fetch('/api/submit-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,details,service:qSvc,timeline:qWhen})}).catch(()=>{});
+    const msgBody=(qSvc?'Service: '+qSvc+'\nTimeline: '+qWhen+'\n\n':'')+details;
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'f628206a-08c3-456e-a18e-8338da20445a',subject:'New Quote'+(qSvc?' — '+qSvc:'')+' — Zoloto Handyman Service',from_name:name,phone,message:msgBody})});
     const data=await res.json();
     if(data.success){btn.textContent='✓ Sent!';document.getElementById('formSuccess').style.display='block';e.target.reset()}else{throw new Error('Failed')}
   }catch{btn.disabled=false;btn.textContent='Send Request →';alert('Something went wrong. Please call us at 716-930-7767 or email zolotohomeservices@gmail.com')}
 }
 
+/* ── MULTI-STEP QUIZ ──────────────────────────────────── */
+(function(){
+  var _q={svc:'',when:'',step:1};
+  window._quizData=_q;
+  function goTo(n){
+    document.getElementById('qStep'+_q.step).classList.remove('active');
+    _q.step=n;
+    document.getElementById('qStep'+n).classList.add('active');
+    document.getElementById('quizFill').style.width=(n===1?'33%':n===2?'66%':'100%');
+    document.getElementById('quizLabel').textContent='Step '+n+' of 3';
+    document.getElementById('quizBack').style.visibility=n>1?'visible':'hidden';
+    if(n===3){
+      var d=document.getElementById('field_details');
+      if(d&&_q.svc)d.placeholder='Tell us more about your '+_q.svc.toLowerCase()+' project...';
+    }
+  }
+  document.getElementById('quizBack').addEventListener('click',function(){if(_q.step>1)goTo(_q.step-1);});
+  document.querySelectorAll('#qCards1 .quiz-card').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#qCards1 .quiz-card').forEach(function(x){x.classList.remove('selected')});
+      b.classList.add('selected');_q.svc=b.dataset.val;
+      setTimeout(function(){goTo(2)},300);
+    });
+  });
+  document.querySelectorAll('#qCards2 .quiz-card').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#qCards2 .quiz-card').forEach(function(x){x.classList.remove('selected')});
+      b.classList.add('selected');_q.when=b.dataset.val;
+      setTimeout(function(){goTo(3)},300);
+    });
+  });
+})();
 /* ── REVIEW POOL ──────────────────────────────────────────
    Add real Google reviews here. The page picks 3 at random
    on every load. Colors: Google blue #4285F4, green #34A853,
