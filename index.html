@@ -116,7 +116,10 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 /* SECTION BASE */
 .section{padding:96px 40px}
 .section-inner{max-width:1200px;margin:0 auto}
-.section-eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.section-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:inline-flex;align-items:center;gap:14px}
+.section-eyebrow::before,.section-eyebrow::after{content:'';width:28px;height:1px;flex-shrink:0;opacity:.55}
+.section-eyebrow::before{background:linear-gradient(to right,transparent,var(--gold))}
+.section-eyebrow::after{background:linear-gradient(to left,transparent,var(--gold))}
 .section-title{font-family:Georgia,serif;font-size:clamp(32px,4.5vw,50px);color:#FFFFFF;letter-spacing:3px;font-weight:700;margin-bottom:14px}
 .section-desc{font-size:16px;color:var(--warm-gray);line-height:1.75;max-width:520px;margin-bottom:52px}
 .centered{text-align:center}
@@ -159,16 +162,28 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 
 /* GALLERY */
 .gallery{background:var(--black);overflow:hidden}
+/* Before/After featured grid */
+.ba-grid-wrap{margin:0 0 56px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.ba-card{position:relative;overflow:hidden;aspect-ratio:1.8/1;cursor:pointer;background:var(--dark2)}
+.ba-card img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .75s cubic-bezier(.22,1,.36,1),filter .4s;filter:brightness(.78) saturate(.9)}
+.ba-card:hover img{transform:scale(1.04);filter:brightness(.95) saturate(1.05)}
+.ba-label{position:absolute;bottom:0;left:0;right:0;padding:52px 22px 18px;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,transparent 100%);pointer-events:none}
+.ba-title{font-family:Georgia,serif;font-size:15px;color:var(--warm-white);letter-spacing:.4px;display:block}
+.ba-badge{position:absolute;top:14px;left:14px;background:rgba(10,9,7,.72);backdrop-filter:blur(6px);border:1px solid rgba(201,168,76,.5);color:var(--gold-light);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 11px;pointer-events:none}
+.ba-divider{text-align:center;padding:36px 40px 18px;font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--deep-muted)}
+/* Carousel */
 .carousel-outer{overflow:hidden;mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent);cursor:pointer}
-.carousel-track{display:flex;gap:12px;width:max-content;animation:carouselScroll 55s linear infinite}
+.carousel-track{display:flex;gap:10px;width:max-content;animation:carouselScroll 55s linear infinite}
 @keyframes carouselScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.carousel-item{flex-shrink:0;height:340px;overflow:hidden;border-radius:3px;position:relative;background:var(--dark2)}
-.carousel-item img{height:100%;width:auto;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),filter .35s;filter:brightness(.85) saturate(.95);pointer-events:none}
+.carousel-item{flex-shrink:0;height:300px;overflow:hidden;position:relative;background:var(--dark2)}
+.carousel-item img{height:100%;width:auto;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),filter .35s;filter:brightness(.82) saturate(.92);pointer-events:none}
 .carousel-item:hover img{transform:scale(1.05);filter:brightness(1) saturate(1.05)}
 .carousel-item-overlay{position:absolute;inset:0;background:rgba(13,13,13,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
-.carousel-item:hover .carousel-item-overlay{background:rgba(13,13,13,.32)}
-.carousel-zoom{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(201,168,76,.7);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
+.carousel-item:hover .carousel-item-overlay{background:rgba(13,13,13,.28)}
+.carousel-zoom{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,168,76,.6);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
 .carousel-item:hover .carousel-zoom{opacity:1;transform:scale(1)}
+@media(max-width:640px){.ba-grid{grid-template-columns:1fr}}
 
 /* LIGHTBOX */
 .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.93);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -521,13 +536,38 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
 
 <!-- GALLERY -->
 <section class="section gallery" id="gallery" style="padding-bottom:96px;padding-left:0;padding-right:0;">
-  <div class="section-inner" style="padding:0 40px;">
-    <div class="reveal centered" style="margin-bottom:48px;">
-      <div class="section-eyebrow">Our Work</div>
-      <h2 class="section-title">Recent Projects</h2>
-      <p class="section-desc">Real jobs, real results — a look at the craftsmanship we bring to every home.</p>
+  <div class="section-inner reveal centered" style="padding:0 40px;margin-bottom:52px;">
+    <div class="section-eyebrow">Our Work</div>
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-desc">Real jobs, real results — a look at the craftsmanship we bring to every home.</p>
+  </div>
+  <!-- Before/After featured grid -->
+  <div class="ba-grid-wrap">
+    <div class="ba-grid">
+      <div class="ba-card reveal">
+        <img src="attachments/before-after-bathroom.png" alt="Bathroom renovation before and after" loading="lazy">
+        <div class="ba-badge">Before &amp; After</div>
+        <div class="ba-label"><span class="ba-title">Bathroom Renovation</span></div>
+      </div>
+      <div class="ba-card reveal d1">
+        <img src="attachments/before-after-stairs.jpg" alt="Staircase refinishing before and after" loading="lazy">
+        <div class="ba-badge">Before &amp; After</div>
+        <div class="ba-label"><span class="ba-title">Staircase Refinishing</span></div>
+      </div>
+      <div class="ba-card reveal d2">
+        <img src="attachments/before-after-room.jpg" alt="Room renovation before and after" loading="lazy">
+        <div class="ba-badge">Before &amp; After</div>
+        <div class="ba-label"><span class="ba-title">Room Renovation</span></div>
+      </div>
+      <div class="ba-card reveal d3">
+        <img src="attachments/before-after-roof.png" alt="Roof work before and after" loading="lazy">
+        <div class="ba-badge">Before &amp; After</div>
+        <div class="ba-label"><span class="ba-title">Roof</span></div>
+      </div>
     </div>
   </div>
+  <!-- More work scroll -->
+  <div class="ba-divider reveal">More of Our Work</div>
   <div class="carousel-outer">
     <div class="carousel-track" id="carouselTrack"></div>
   </div>
@@ -836,12 +876,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
 
 <script>
 const galleryImages=[
-  'attachments/IMG_1717.jpeg','attachments/IMG_1720.jpeg','attachments/IMG_1756.jpeg',
-  'attachments/IMG_1757.jpeg','attachments/IMG_1758.jpeg','attachments/IMG_1759.jpeg',
-  'attachments/IMG_1760.jpeg','attachments/IMG_1761.jpeg','attachments/IMG_1762.jpeg',
-  'attachments/IMG_1766.jpeg','attachments/IMG_1786.jpeg','attachments/IMG_1787.jpeg',
-  'attachments/IMG_1788.jpeg','attachments/IMG_1789.jpeg','attachments/IMG_1790.jpeg',
-  'attachments/IMG_1798.jpeg','attachments/C1C1CC70-12C7-41F9-AFEA-019CDC77E5ED.png'
+  'attachments/IMG_1717.jpeg','attachments/IMG_1756.jpeg','attachments/IMG_1758.jpeg',
+  'attachments/IMG_1759.jpeg','attachments/IMG_1760.jpeg','attachments/IMG_1761.jpeg',
+  'attachments/IMG_1766.jpeg','attachments/IMG_1786.jpeg','attachments/IMG_1788.jpeg',
+  'attachments/IMG_1790.jpeg','attachments/IMG_1798.jpeg',
+  'attachments/C1C1CC70-12C7-41F9-AFEA-019CDC77E5ED.png'
 ];
 function makeCarouselItem(src,i){
   const item=document.createElement('div');
