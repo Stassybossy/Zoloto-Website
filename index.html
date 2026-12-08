@@ -18,7 +18,10 @@
 <link rel="icon" href="zoloto-handyman.png" type="image/png">
 <meta property="og:image" content="https://www.zolotoservices.com/zoloto-handyman.png">
 <link rel="preconnect" href="https://api.web3forms.com">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <style>
@@ -77,8 +80,8 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .hero-inner{max-width:1200px;margin:0 auto;padding:100px 40px 80px;width:100%;display:grid;grid-template-columns:1fr .9fr;gap:56px;align-items:center}
 .hero-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(16px);animation:heroFadeUp .8s cubic-bezier(.22,1,.36,1) .2s forwards}
 .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold);opacity:.5}
-.hero-headline{font-family:Georgia,serif;font-size:clamp(38px,5.5vw,80px);color:var(--gold);letter-spacing:5px;font-weight:700;line-height:1.02;margin-bottom:14px;opacity:0;transform:translateY(20px);animation:heroFadeUp .9s cubic-bezier(.22,1,.36,1) .35s forwards}
-.hero-sub{font-family:Georgia,serif;font-size:clamp(15px,1.7vw,20px);color:#FFFFFF;letter-spacing:2px;font-weight:600;margin-bottom:28px;opacity:0;transform:translateY(14px);animation:heroFadeUp .8s cubic-bezier(.22,1,.36,1) .5s forwards}
+.hero-headline{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(44px,6vw,90px);color:var(--gold);letter-spacing:-0.01em;font-weight:300;line-height:1.0;margin-bottom:16px;opacity:0;transform:translateY(20px);animation:heroFadeUp .9s cubic-bezier(.22,1,.36,1) .35s forwards}
+.hero-sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(16px,1.9vw,22px);color:rgba(255,255,255,.85);letter-spacing:3px;font-weight:400;margin-bottom:28px;opacity:0;transform:translateY(14px);animation:heroFadeUp .8s cubic-bezier(.22,1,.36,1) .5s forwards;font-style:italic}
 .hero-trust{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:28px;opacity:0;animation:heroFadeUp .8s cubic-bezier(.22,1,.36,1) .62s forwards}
 .hero-trust-item{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:2px;color:var(--warm-gray);text-transform:uppercase}
 .hero-trust-item .ti{color:var(--gold)}
@@ -120,7 +123,7 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .section-eyebrow::before,.section-eyebrow::after{content:'';width:28px;height:1px;flex-shrink:0;opacity:.55}
 .section-eyebrow::before{background:linear-gradient(to right,transparent,var(--gold))}
 .section-eyebrow::after{background:linear-gradient(to left,transparent,var(--gold))}
-.section-title{font-family:Georgia,serif;font-size:clamp(32px,4.5vw,50px);color:#FFFFFF;letter-spacing:3px;font-weight:700;margin-bottom:14px}
+.section-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,4.5vw,54px);color:#FFFFFF;letter-spacing:0.5px;font-weight:300;margin-bottom:14px}
 .section-desc{font-size:16px;color:var(--warm-gray);line-height:1.75;max-width:520px;margin-bottom:52px}
 .centered{text-align:center}
 .centered .section-desc{margin-left:auto;margin-right:auto}
@@ -146,7 +149,7 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .about{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
 .about-eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
-.about-title{font-family:Georgia,serif;font-size:clamp(28px,3.5vw,42px);color:var(--warm-white);letter-spacing:2px;font-weight:400;line-height:1.25;margin-bottom:24px}
+.about-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,3.8vw,48px);color:var(--warm-white);letter-spacing:0.3px;font-weight:300;line-height:1.2;margin-bottom:24px}
 .about-body{font-size:16px;color:var(--warm-gray);line-height:1.85;margin-bottom:18px}
 .about-list{list-style:none;margin:28px 0 36px;border-top:.5px solid var(--border)}
 .about-list li{font-size:12px;letter-spacing:2px;color:var(--warm-gray);text-transform:uppercase;padding:12px 0;border-bottom:.5px solid var(--border);display:flex;align-items:center;gap:14px}
@@ -161,29 +164,17 @@ body{background:var(--black);color:var(--warm-white);font-family:-apple-system,'
 .about-stat-label{font-size:10px;letter-spacing:2px;color:var(--warm-gray);text-transform:uppercase;margin-top:8px}
 
 /* GALLERY */
-.gallery{background:var(--black);overflow:hidden}
-/* Before/After featured grid */
-.ba-grid-wrap{margin:0 0 56px}
-.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.ba-card{position:relative;overflow:hidden;aspect-ratio:1.8/1;cursor:pointer;background:var(--dark2)}
-.ba-card img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .75s cubic-bezier(.22,1,.36,1),filter .4s;filter:brightness(.78) saturate(.9)}
-.ba-card:hover img{transform:scale(1.04);filter:brightness(.95) saturate(1.05)}
-.ba-label{position:absolute;bottom:0;left:0;right:0;padding:52px 22px 18px;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,transparent 100%);pointer-events:none}
-.ba-title{font-family:Georgia,serif;font-size:15px;color:var(--warm-white);letter-spacing:.4px;display:block}
-.ba-badge{position:absolute;top:14px;left:14px;background:rgba(10,9,7,.72);backdrop-filter:blur(6px);border:1px solid rgba(201,168,76,.5);color:var(--gold-light);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 11px;pointer-events:none}
-.ba-divider{text-align:center;padding:36px 40px 18px;font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--deep-muted)}
-/* Carousel */
-.carousel-outer{overflow:hidden;mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent);cursor:pointer}
-.carousel-track{display:flex;gap:10px;width:max-content;animation:carouselScroll 55s linear infinite}
-@keyframes carouselScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.carousel-item{flex-shrink:0;height:300px;overflow:hidden;position:relative;background:var(--dark2)}
-.carousel-item img{height:100%;width:auto;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),filter .35s;filter:brightness(.82) saturate(.92);pointer-events:none}
-.carousel-item:hover img{transform:scale(1.05);filter:brightness(1) saturate(1.05)}
-.carousel-item-overlay{position:absolute;inset:0;background:rgba(13,13,13,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
-.carousel-item:hover .carousel-item-overlay{background:rgba(13,13,13,.28)}
-.carousel-zoom{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,168,76,.6);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
-.carousel-item:hover .carousel-zoom{opacity:1;transform:scale(1)}
-@media(max-width:640px){.ba-grid{grid-template-columns:1fr}}
+.gallery{background:var(--black)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.gallery-item{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--dark2)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.22,1,.36,1),filter .4s;filter:brightness(.78) saturate(.88);pointer-events:none}
+.gallery-item:hover img{transform:scale(1.08);filter:brightness(.98) saturate(1.05)}
+.gallery-item-overlay{position:absolute;inset:0;background:rgba(13,13,13,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
+.gallery-item:hover .gallery-item-overlay{background:rgba(13,13,13,.25)}
+.carousel-zoom{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,168,76,.55);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:17px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
+.gallery-item:hover .carousel-zoom{opacity:1;transform:scale(1)}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* LIGHTBOX */
 .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.93);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -535,43 +526,14 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
 </section>
 
 <!-- GALLERY -->
-<section class="section gallery" id="gallery" style="padding-bottom:96px;padding-left:0;padding-right:0;">
-  <div class="section-inner reveal centered" style="padding:0 40px;margin-bottom:52px;">
+<section class="section gallery" id="gallery" style="padding-top:80px;padding-bottom:80px;padding-left:0;padding-right:0;">
+  <div class="section-inner reveal centered" style="padding:0 40px;margin-bottom:48px;">
     <div class="section-eyebrow">Our Work</div>
     <h2 class="section-title">Recent Projects</h2>
     <p class="section-desc">Real jobs, real results — a look at the craftsmanship we bring to every home.</p>
   </div>
-  <!-- Before/After featured grid -->
-  <div class="ba-grid-wrap">
-    <div class="ba-grid">
-      <div class="ba-card reveal">
-        <img src="attachments/before-after-bathroom.jpg" alt="Bathroom renovation before and after" loading="lazy">
-        <div class="ba-badge">Before &amp; After</div>
-        <div class="ba-label"><span class="ba-title">Bathroom Renovation</span></div>
-      </div>
-      <div class="ba-card reveal d1">
-        <img src="attachments/before-after-stairs.jpg" alt="Staircase refinishing before and after" loading="lazy">
-        <div class="ba-badge">Before &amp; After</div>
-        <div class="ba-label"><span class="ba-title">Staircase Refinishing</span></div>
-      </div>
-      <div class="ba-card reveal d2">
-        <img src="attachments/before-after-room.jpg" alt="Room renovation before and after" loading="lazy">
-        <div class="ba-badge">Before &amp; After</div>
-        <div class="ba-label"><span class="ba-title">Room Renovation</span></div>
-      </div>
-      <div class="ba-card reveal d3">
-        <img src="attachments/before-after-roof.jpg" alt="Roof work before and after" loading="lazy">
-        <div class="ba-badge">Before &amp; After</div>
-        <div class="ba-label"><span class="ba-title">Roof</span></div>
-      </div>
-    </div>
-  </div>
-  <!-- More work scroll -->
-  <div class="ba-divider reveal">More of Our Work</div>
-  <div class="carousel-outer">
-    <div class="carousel-track" id="carouselTrack"></div>
-  </div>
-  <div style="text-align:center;margin-top:40px;padding:0 40px;">
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div style="text-align:center;margin-top:48px;padding:0 40px;">
     <a href="https://www.instagram.com/zolotohandyman/" target="_blank" rel="noopener" class="btn-secondary reveal"><i class="fab fa-instagram" style="font-size:14px;"></i>&nbsp; Follow on Instagram →</a>
   </div>
 </section>
@@ -876,21 +838,23 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
 
 <script>
 const galleryImages=[
+  'attachments/before-after-bathroom.jpg','attachments/before-after-stairs.jpg',
+  'attachments/before-after-room.jpg','attachments/before-after-roof.jpg',
   'attachments/IMG_1717.jpeg','attachments/IMG_1756.jpeg','attachments/IMG_1758.jpeg',
   'attachments/IMG_1759.jpeg','attachments/IMG_1760.jpeg','attachments/IMG_1761.jpeg',
   'attachments/IMG_1766.jpeg','attachments/IMG_1786.jpeg','attachments/IMG_1788.jpeg',
   'attachments/IMG_1790.jpeg','attachments/IMG_1798.jpeg',
   'attachments/C1C1CC70-12C7-41F9-AFEA-019CDC77E5ED.png'
 ];
-function makeCarouselItem(src,i){
+function makeGalleryItem(src,i){
   const item=document.createElement('div');
-  item.className='carousel-item';
-  item.innerHTML=`<img src="${src}" alt="Zoloto handyman work photo ${i+1}" loading="lazy"><div class="carousel-item-overlay"><div class="carousel-zoom">+</div></div>`;
-  item.addEventListener('click',()=>openLightbox(i%galleryImages.length));
+  item.className='gallery-item';
+  item.innerHTML=`<img src="${src}" alt="Zoloto handyman work photo ${i+1}" loading="lazy"><div class="gallery-item-overlay"><div class="carousel-zoom">+</div></div>`;
+  item.addEventListener('click',()=>openLightbox(i));
   return item;
 }
-const track=document.getElementById('carouselTrack');
-[...galleryImages,...galleryImages].forEach((src,i)=>track.appendChild(makeCarouselItem(src,i)));
+const grid=document.getElementById('galleryGrid');
+galleryImages.forEach((src,i)=>grid.appendChild(makeGalleryItem(src,i)));
 
 let lbIndex=0;
 function openLightbox(i){lbIndex=i;const img=document.getElementById('lbImg');img.src=galleryImages[i];document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';updateLbCounter()}
