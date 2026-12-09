@@ -827,7 +827,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
   const map=L.map('serviceAreaMap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([43.04,-78.88],10);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>',subdomains:'abcd',maxZoom:18}).addTo(map);
   const poly=[[43.18,-79.06],[43.18,-78.90],[43.17,-78.70],[43.07,-78.60],[42.97,-78.63],[42.87,-78.69],[42.73,-78.82],[42.73,-79.00],[42.88,-79.08],[43.03,-79.08],[43.13,-79.07]];
@@ -848,7 +848,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
     [43.1459,-78.7312,'Pendleton']
   ];
   cities.forEach(function(c){L.marker([c[0],c[1]],{icon:pinIcon(c[2])}).addTo(map);});
-})();
+});
 </script>
 <!-- MOBILE POPUP FORM (shown on phones only, once per session) -->
 <div class="mob-overlay" id="mobOverlay" role="dialog" aria-modal="true" aria-label="Get a Free Quote">
